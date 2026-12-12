@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>60秒 頭痛タイプ診断｜整体院トゥルース</title>
-<meta name="description" content="10の質問に答えるだけ。あなたの頭痛タイプと今日からできる対策がわかる無料診断。肩こり頭痛改善専門 整体院トゥルース(新潟県長岡市)">
-<meta property="og:title" content="60秒 頭痛タイプ診断">
-<meta property="og:description" content="10の質問であなたの頭痛タイプがわかる。LINEで詳しい結果と対策を無料でお届け。">
+<title>90秒 頭痛タイプ診断｜整体院トゥルース</title>
+<meta name="description" content="12の質問に答えるだけ。8つの頭痛タイプからあなたのタイプと、自分で押せるツボがわかる無料診断。肩こり頭痛改善専門 整体院トゥルース(新潟県長岡市)">
+<meta property="og:title" content="90秒 頭痛タイプ診断">
+<meta property="og:description" content="12の質問で8つの頭痛タイプからあなたのタイプとツボがわかる。LINEで詳しい結果と対策を無料でお届け。">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -234,6 +234,12 @@ footer{
   body{background:#F0EBE0}
   .wrap{background:var(--cream);min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.08)}
 }
+.tsubo{background:#FFF7EE;border-radius:14px;padding:14px 16px;margin-bottom:10px;text-align:left}
+.tsubo .tn{font-weight:800;color:#B9733F;font-size:15px}
+.tsubo .tp{font-size:13px;margin-top:4px}
+.tsubo .th{font-size:13px;margin-top:4px;color:#555}
+.second{font-size:13px;background:#EDF3EE;border-radius:12px;padding:10px 14px;margin-top:6px;text-align:left}
+.caution{font-size:12px;color:#B0604F;margin-top:6px;text-align:left}
 </style>
 </head>
 <body>
@@ -241,17 +247,18 @@ footer{
 
 <header>
   <div class="brand">肩こり頭痛改善専門 整体院トゥルース</div>
-  <h1>60秒でわかる<br><span class="em">頭痛タイプ診断</span></h1>
-  <p class="sub">10の質問に答えるだけ・無料</p>
+  <h1>90秒でわかる<br><span class="em">頭痛タイプ診断</span></h1>
+  <p class="sub">12の質問に答えるだけ・無料</p>
 </header>
 
 <!-- START -->
 <div id="screen-start" class="card">
-  <p style="font-size:15px;font-weight:700;margin-bottom:4px">あなたの頭痛、どのタイプ？</p>
-  <p style="font-size:14px;color:#666">同じ「頭痛」でも、タイプによって対策はまったく違います。まずは自分のタイプを知ることが改善の第一歩です。</p>
+  <p style="font-size:15px;font-weight:700;margin-bottom:4px">あなたの頭痛、8つのタイプのどれ？</p>
+  <p style="font-size:14px;color:#666">同じ「頭痛」でも、タイプによって対策も押すツボもまったく違います。まずは自分のタイプを知ることが改善の第一歩です。</p>
   <ul class="start-points">
-    <li>質問はぜんぶで10問・約60秒</li>
-    <li>その場でタイプがわかる</li>
+    <li>質問はぜんぶで12問・約90秒</li>
+    <li>8つの頭痛タイプからあなたのタイプがわかる</li>
+    <li>タイプに合った「自分で押せるツボ」がわかる</li>
     <li>LINEで詳しい結果と対策を受け取れる</li>
   </ul>
   <button class="btn btn-primary" onclick="startQuiz()">診断をはじめる</button>
@@ -277,16 +284,20 @@ footer{
     <p class="result-lead" id="rlead"></p>
     <div class="result-desc" style="text-align:left" id="rdesc"></div>
     <div style="text-align:left">
-      <p class="tips-title">今日からできる3つの対策</p>
+      <p class="tips-title">あなたのタイプに合うツボ</p>
+      <div id="rtsubo"></div>
+      <p class="th" style="font-size:12px;color:#777">押し方の目安：息を吐きながら「痛気持ちいい」くらいの強さで5秒、これを3回。</p>
+      <p class="tips-title">今日からできる対策</p>
       <div id="rtips"></div>
+      <div id="rsecond"></div>
     </div>
 
     <div class="line-box">
       <p class="headline">LINEで「詳しい結果」と<br>「あなた専用の改善プラン」を受け取る</p>
       <div class="gift">
         <div>・タイプ別の詳しい解説と改善ステップ</div>
+        <div>・ツボの位置と押し方のくわしい説明</div>
         <div>・1週間で頭痛がラクになる講座(全7日)</div>
-        <div>・天気、生理前の頭痛対策</div>
         <div>・いつでも頭痛相談OK</div>
       </div>
       <a class="btn btn-line" id="linebtn" href="#" target="_blank" rel="noopener">
@@ -297,7 +308,8 @@ footer{
     </div>
 
     <div class="alert">
-      突然の激しい頭痛、手足のしびれ、ろれつが回らない等の症状がある場合は、この診断ではなくすぐに医療機関を受診してください。
+      突然の激しい頭痛、今までで一番ひどい頭痛、片目の奥がえぐられるような痛み、発熱をともなう頭痛、手足のしびれ・ろれつが回らない等の症状がある場合は、この診断ではなくすぐに医療機関を受診してください。<br>
+      ツボは強く押しすぎないでください。妊娠中の方は「三陰交」「合谷」は押さないでください。
     </div>
 
     <button class="restart" onclick="location.reload()">もう一度診断する</button>
@@ -315,85 +327,106 @@ footer{
 <script>
 const LINE_OA_ID = "561yryuk";
 
+// A=緊張型 B=片頭痛 C=薬の飲みすぎ D=首(ストレートネック) E=天気・気圧 F=生理・ホルモン G=目の疲れ H=食いしばり
 const QUESTIONS = [
   {
-    q: "頭痛が出やすいのはどんなとき？",
+    q: "いちばん痛むのはどこ？",
     c: [
-      {t:"夕方〜夜、仕事や家事の後", s:{A:2}},
-      {t:"天気が崩れる前や生理前", s:{B:2}},
-      {t:"薬が切れてきた頃に決まって", s:{C:2}},
-      {t:"特に決まっていない", s:{A:0.5,B:0.5}}
+      {t:"後頭部から首すじ", s:{A:2,D:1}},
+      {t:"こめかみ", s:{B:2,H:1}},
+      {t:"おでこ・目の奥", s:{G:2}},
+      {t:"頭全体が重い", s:{A:1,E:1}},
+      {t:"首の付け根から頭の片側へ響く", s:{D:2}}
     ]
   },
   {
     q: "痛み方に一番近いのは？",
     c: [
-      {t:"頭全体が締めつけられる・重い", s:{A:2}},
-      {t:"こめかみがズキンズキン脈打つ", s:{B:2}},
-      {t:"鈍い痛みがダラダラ続く", s:{C:1,A:0.5}}
+      {t:"締めつけられる・重い", s:{A:2}},
+      {t:"ズキンズキン脈打つ", s:{B:2}},
+      {t:"首を動かした時にズキッと響く", s:{D:2}},
+      {t:"どんより重だるい", s:{E:1,G:1}}
     ]
   },
   {
-    q: "よく痛む場所は？",
+    q: "頭痛が出やすいのはいつ？",
     c: [
-      {t:"後頭部から首すじにかけて", s:{A:2}},
-      {t:"こめかみや目の奥", s:{B:2}},
-      {t:"頭全体・日によって違う", s:{C:1}}
+      {t:"夕方〜夜、仕事や家事の後", s:{A:1,G:1}},
+      {t:"雨や台風の前・天気が崩れる時", s:{E:2,B:1}},
+      {t:"生理の前後", s:{F:2,B:1}},
+      {t:"朝起きた時", s:{H:2,D:1}},
+      {t:"薬が切れてきた頃", s:{C:2}}
     ]
   },
   {
-    q: "肩こり・首こりはありますか？",
+    q: "首を回したり、上を向いたりすると？",
     c: [
-      {t:"かなりひどい", s:{A:2}},
-      {t:"少しある", s:{A:1}},
-      {t:"あまり感じない", s:{}}
-    ]
-  },
-  {
-    q: "頭痛薬を飲む頻度は？",
-    c: [
-      {t:"月に10回以上", s:{C:3}},
-      {t:"月に2〜9回くらい", s:{C:1}},
-      {t:"ほとんど飲まない", s:{}}
+      {t:"頭痛が強くなる・片側に響く", s:{D:3}},
+      {t:"首がつっぱるけど頭痛は変わらない", s:{A:1}},
+      {t:"特に変わらない", s:{}}
     ]
   },
   {
     q: "体を動かすと頭痛は？",
     c: [
-      {t:"あまり変わらない", s:{A:1}},
       {t:"ひどくなる(じっとしていたい)", s:{B:2}},
+      {t:"変わらない・むしろ楽になる", s:{A:1}},
       {t:"すぐ薬を飲むのでわからない", s:{C:1}}
     ]
   },
   {
-    q: "頭痛のとき、光・音・においが つらく感じる？",
+    q: "頭痛のとき、光・音・においがつらく感じる？",
     c: [
-      {t:"はい、つらい", s:{B:2}},
+      {t:"はい、つらい・吐き気もある", s:{B:2}},
       {t:"いいえ、特に気にならない", s:{A:1}}
     ]
   },
   {
-    q: "1日のデスクワーク・スマホ時間は？",
+    q: "頭痛薬を飲む日は？",
     c: [
-      {t:"かなり長い(6時間以上)", s:{A:2}},
-      {t:"それなり(3〜6時間)", s:{A:1}},
-      {t:"短い(3時間未満)", s:{}}
+      {t:"月に10日以上", s:{C:4}},
+      {t:"月に4〜9日くらい", s:{C:1}},
+      {t:"ほとんど飲まない", s:{}}
     ]
   },
   {
-    q: "入浴や温めで頭痛は？",
+    q: "パソコン・スマホを見る時間と目の状態は？",
     c: [
-      {t:"楽になる気がする", s:{A:2}},
-      {t:"変わらない・逆にひどくなる", s:{B:2}},
-      {t:"試したことがない", s:{}}
+      {t:"1日6時間以上・目がしょぼしょぼする", s:{G:3,A:1}},
+      {t:"3〜6時間・ときどき目が疲れる", s:{G:1,A:1}},
+      {t:"3時間未満・目の疲れはあまりない", s:{}}
     ]
   },
   {
-    q: "頭痛薬の効き方は？",
+    q: "歯ぎしり・食いしばりはありますか？",
     c: [
-      {t:"効くけど、また痛くなる", s:{C:2}},
-      {t:"最近効きが悪くなってきた", s:{C:3}},
-      {t:"よく効く・あまり飲まない", s:{}}
+      {t:"人に言われた・朝あごがだるい", s:{H:3}},
+      {t:"集中すると奥歯をかみしめている", s:{H:2}},
+      {t:"たぶんない・わからない", s:{}}
+    ]
+  },
+  {
+    q: "天気が崩れる前に、めまい・耳がつまる感じ・だるさが出る？",
+    c: [
+      {t:"よくある", s:{E:3}},
+      {t:"ときどきある", s:{E:1}},
+      {t:"ない", s:{}}
+    ]
+  },
+  {
+    q: "生理と頭痛の関係は？",
+    c: [
+      {t:"生理の前〜生理中に必ずといっていいほど出る", s:{F:3}},
+      {t:"生理の頃に出ることがある", s:{F:1}},
+      {t:"関係ない・あてはまらない", s:{}}
+    ]
+  },
+  {
+    q: "首や肩を温める(入浴など)と頭痛は？",
+    c: [
+      {t:"楽になる", s:{A:2,D:1}},
+      {t:"ひどくなる・ズキズキが増す", s:{B:2}},
+      {t:"変わらない・試したことがない", s:{}}
     ]
   }
 ];
@@ -402,51 +435,88 @@ const RESULTS = {
   A: {
     name: "緊張型タイプ",
     lead: "首・肩のこわばりからくる頭痛の可能性",
-    desc: "後頭部から首すじの重さ、夕方の悪化、強い肩こり。長時間のデスクワークやスマホで首肩の筋肉が固まり、頭への血流が悪くなることで起こりやすいタイプです。日本人の頭痛でもっとも多いタイプといわれています。",
-    tips: [
-      "1時間に1回立ち上がり、肩を大きく回す",
-      "スマホは目線の高さで(うつむき姿勢を減らす)",
-      "湯船に浸かって首肩を温める"
+    desc: "頭全体の締めつけ感や後頭部の重さ、夕方の悪化が特徴です。長時間の同じ姿勢で首肩の筋肉が固まり、頭への血流が悪くなることで起こりやすいといわれています。日本人の頭痛でもっとも多いタイプです。",
+    tsubo: [
+      {n:"風池(ふうち)", p:"耳の後ろの骨と、首の真ん中の間にあるくぼみ(髪の生え際)", h:"両手の親指をあて、頭の中心に向かって押し上げるように"},
+      {n:"肩井(けんせい)", p:"首の付け根と肩先を結んだ線のまん中", h:"反対の手の中指を引っかけるように真下へ"}
     ],
-    code: "A"
+    tips: ["1時間に1回立ち上がり、肩を大きく10回まわす","湯船に浸かって首肩を温める"]
   },
   B: {
     name: "片頭痛タイプ",
-    lead: "気圧や女性ホルモンの影響を受けやすい頭痛の可能性",
-    desc: "こめかみのズキンズキンする痛み、天気が崩れる前や生理前の悪化、光や音がつらい。血管の広がりが関係するタイプで、温めるより「冷やす・暗く静かな場所で休む」が合っている場合が多いです。",
-    tips: [
-      "痛む時はこめかみを冷やし、静かな場所で休む",
-      "天気が崩れる予報の前日は水分を多めに",
-      "寝すぎ・寝不足を避けて睡眠リズムを一定に"
+    lead: "血管の広がりが関係する頭痛の可能性",
+    desc: "こめかみのズキンズキンする痛み、動くと悪化、光や音がつらいのが特徴です。痛む最中に頭を強くもんだり温めたりすると、かえってつらくなることがあります。痛い時は「冷やす・暗く静かな場所で休む」が基本です。",
+    tsubo: [
+      {n:"合谷(ごうこく)", p:"手の甲側、親指と人差し指の骨が合わさる手前のくぼみ", h:"反対の親指で、人差し指の骨に向かって押す"},
+      {n:"太衝(たいしょう)", p:"足の甲、親指と人差し指の骨が合わさる手前のくぼみ", h:"足首に向かってなで上げるように押す"}
     ],
-    code: "B"
+    caution: "痛みが強い最中は頭のツボは押さず、手と足のツボだけにしてください。",
+    tips: ["痛む時はこめかみを冷やし、暗く静かな場所で休む","寝すぎ・寝不足を避けて、起きる時間をそろえる"]
   },
   C: {
     name: "薬に頼りがちタイプ",
-    lead: "薬の使いすぎが頭痛を招いている可能性",
-    desc: "頭痛薬を月10回以上飲む状態が続くと、薬が切れるたびに頭痛が起きやすくなる悪循環に入ることが知られています。今すぐ薬をやめる必要はありません。まず「記録」から始めるのが正しい第一歩です。",
-    tips: [
-      "頭痛と薬を飲んだ日をカレンダーに記録する",
-      "水を1日1.5〜2リットルこまめに飲む",
-      "「薬以外の対処」をひとつずつ増やしていく"
+    lead: "頭痛薬の使いすぎが頭痛を招いている可能性",
+    desc: "頭痛薬を飲む日が月10日以上続くと、薬が切れるたびに頭痛が起きやすくなる悪循環に入ることが知られています。自己判断で急にやめるのはおすすめしません。薬の量や飲み方は、かかりつけ医に相談してください。",
+    tsubo: [
+      {n:"合谷(ごうこく)", p:"手の甲側、親指と人差し指の骨が合わさる手前のくぼみ", h:"反対の親指で、人差し指の骨に向かって押す"},
+      {n:"百会(ひゃくえ)", p:"両耳のてっぺんを結んだ線と、顔の中心線が交わる頭のてっぺん", h:"両手の中指を重ねて、真下へゆっくり"}
     ],
-    code: "C"
+    tips: ["頭痛が出た日と薬を飲んだ日をカレンダーに記録する","「薬の前にツボと水1杯」をひとつ挟んでみる"]
   },
   D: {
-    name: "複合タイプ",
-    lead: "複数の原因が重なっている可能性",
-    desc: "緊張型と片頭痛の両方の特徴がある、あるいはまだパターンがはっきりしないタイプです。複数の原因が重なっている方は実はとても多く、まずご自身の頭痛の「クセ」を記録して知ることが改善への近道です。",
-    tips: [
-      "頭痛が出た日時・状況・強さをメモする",
-      "水分をこまめにとる(1日1.5リットル目安)",
-      "1時間に1回は姿勢をリセットする"
+    name: "首こり(ストレートネック)タイプ",
+    lead: "首の骨や関節の負担からくる頭痛の可能性",
+    desc: "首を動かした時に響く痛みや、首の付け根から頭の片側へ広がる痛みが特徴です。スマホを見下ろす姿勢や合わない枕で、首の自然なカーブが失われると起こりやすいといわれています。首を自分でボキボキ鳴らすのは避けてください。",
+    tsubo: [
+      {n:"天柱(てんちゅう)", p:"首の後ろ、髪の生え際にある2本の太い筋の外側のくぼみ", h:"両手の親指で、斜め上に押し上げるように"},
+      {n:"完骨(かんこつ)", p:"耳の後ろの出っぱった骨の、すぐ下のくぼみ", h:"中指でやさしく円を描くように"}
     ],
-    code: "D"
+    tips: ["スマホは目の高さまで持ち上げて見る","枕は首のすき間を支える高さに(高すぎに注意)"]
+  },
+  E: {
+    name: "天気・気圧タイプ",
+    lead: "気圧の変化に体が反応しやすい頭痛の可能性",
+    desc: "雨や台風の前に頭が重くなる、めまいや耳のつまりを感じるのが特徴です。気圧の変化を耳の奥で感じとり、体のバランスを保つ働きが乱れやすいといわれています。天気予報を見て「前日から備える」のがコツです。",
+    tsubo: [
+      {n:"内関(ないかん)", p:"手首の内側のしわから指3本分ひじ側、2本の筋の間", h:"反対の親指で、ゆっくり押す"},
+      {n:"翳風(えいふう)", p:"耳たぶのすぐ後ろのくぼみ", h:"中指でやさしく、少し前に向かって押す"}
+    ],
+    tips: ["耳を軽くつまんで、上・横・下に引っぱってから回す","天気が崩れる前日は早めに寝て、水分を多めに"]
+  },
+  F: {
+    name: "生理・ホルモンタイプ",
+    lead: "女性ホルモンの変化が関係する頭痛の可能性",
+    desc: "生理の前後に決まって出る頭痛です。ホルモンのゆらぎに加えて、冷えや睡眠リズムの乱れが重なると強くなりやすいといわれています。体を冷やさないこと、鉄やたんぱく質をしっかりとることが土台になります。",
+    tsubo: [
+      {n:"三陰交(さんいんこう)", p:"内くるぶしの一番高いところから指4本分上、すねの骨のきわ", h:"親指でじんわり押す(妊娠中は押さない)"},
+      {n:"合谷(ごうこく)", p:"手の甲側、親指と人差し指の骨が合わさる手前のくぼみ", h:"反対の親指で、人差し指の骨に向かって押す(妊娠中は押さない)"}
+    ],
+    tips: ["生理の1週間前から、お腹と足首を冷やさない","生理予定日をメモして、その時期は予定を詰めこまない"]
+  },
+  G: {
+    name: "目の疲れタイプ",
+    lead: "目の使いすぎからくる頭痛の可能性",
+    desc: "おでこや目の奥の重さ、午後から夕方にかけての悪化が特徴です。画面を近くで見続けると目のピントを合わせる筋肉が疲れ、まわりの筋肉までこわばって頭痛につながるといわれています。",
+    tsubo: [
+      {n:"攅竹(さんちく)", p:"眉頭のすぐ下のくぼみ", h:"両手の親指で、上に押し上げるように"},
+      {n:"太陽(たいよう)", p:"眉尻と目尻の間から、指1本分外側のくぼみ", h:"中指でやさしく円を描くように"}
+    ],
+    tips: ["20分ごとに20秒、遠くを見る","寝る前にホットタオルで目を温める"]
+  },
+  H: {
+    name: "食いしばりタイプ",
+    lead: "あごの筋肉の緊張からくる頭痛の可能性",
+    desc: "朝起きた時のこめかみやあごのだるさ、歯ぎしりが特徴です。奥歯をかみしめると、こめかみの筋肉まで固まって頭痛につながることがあります。本来、上下の歯は食事の時以外ふれていないのが自然な状態です。",
+    tsubo: [
+      {n:"頬車(きょうしゃ)", p:"奥歯をかみしめると盛り上がる、エラの筋肉のまん中", h:"力を抜いて、指3本でやさしく円を描くように"},
+      {n:"率谷(そっこく)", p:"耳の一番上から、指2本分上", h:"指3本で、頭皮を動かすように円を描く"}
+    ],
+    tips: ["「唇は閉じて、歯は離す」と書いたメモをパソコンに貼る","寝る前にあごの力を抜いて、口を軽く開けて深呼吸"]
   }
 };
 
 let current = 0;
-let scores = {A:0, B:0, C:0};
+let scores = {A:0,B:0,C:0,D:0,E:0,F:0,G:0,H:0};
 
 function startQuiz(){
   document.getElementById("screen-start").classList.add("hidden");
@@ -475,32 +545,45 @@ function showQuestion(){
 function answer(s){
   for (const k in s) scores[k] += s[k];
   current++;
-  if (current < QUESTIONS.length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
+  if (current < QUESTIONS.length) showQuestion();
+  else showResult();
 }
 
+// 1位と2位を返す。薬の飲みすぎ(C)は4点以上なら最優先(同点時の並びは A→H の順)
 function judge(){
-  const entries = Object.entries(scores).sort((a,b) => b[1]-a[1]);
-  const [topKey, topVal] = entries[0];
-  const secondVal = entries[1][1];
-  // 薬依存は重大なので、C が 4点以上あれば優先
-  if (scores.C >= 4 && topKey !== "C" && scores.C >= topVal - 2) return "C";
-  // スコアが低い・拮抗 → 複合
-  if (topVal < 4 || topVal - secondVal < 1) return "D";
-  return topKey;
+  const order = "ABCDEFGH".split("");
+  const ranked = order.slice().sort((a,b) => scores[b]-scores[a] || order.indexOf(a)-order.indexOf(b));
+  let top = ranked[0];
+  if (scores.C >= 4) top = "C";
+  const second = ranked.find(k => k !== top && scores[k] > 0 && scores[k] >= scores[top] - 2);
+  return {top, second};
 }
 
 function showResult(){
-  const type = judge();
-  const r = RESULTS[type];
+  const {top, second} = judge();
+  const r = RESULTS[top];
   document.getElementById("screen-quiz").classList.add("hidden");
   document.getElementById("screen-result").classList.remove("hidden");
   document.getElementById("rtype").textContent = r.name;
   document.getElementById("rlead").textContent = r.lead;
   document.getElementById("rdesc").textContent = r.desc;
+  const tb = document.getElementById("rtsubo");
+  tb.innerHTML = "";
+  r.tsubo.forEach(t => {
+    const d = document.createElement("div");
+    d.className = "tsubo";
+    d.innerHTML = '<div class="tn"></div><div class="tp"></div><div class="th"></div>';
+    d.querySelector(".tn").textContent = t.n;
+    d.querySelector(".tp").textContent = "場所：" + t.p;
+    d.querySelector(".th").textContent = "押し方：" + t.h;
+    tb.appendChild(d);
+  });
+  if (r.caution) {
+    const c = document.createElement("p");
+    c.className = "caution";
+    c.textContent = r.caution;
+    tb.appendChild(c);
+  }
   const tipbox = document.getElementById("rtips");
   tipbox.innerHTML = "";
   r.tips.forEach(t => {
@@ -509,10 +592,16 @@ function showResult(){
     div.textContent = t;
     tipbox.appendChild(div);
   });
-  // LINE deep link: opens OA chat with prefilled message
-  const msg = encodeURIComponent("頭痛タイプ" + r.code + "の詳しい結果を受け取る");
-  document.getElementById("linebtn").href =
-    "https://line.me/R/oaMessage/%40" + LINE_OA_ID + "/?" + msg;
+  const sb = document.getElementById("rsecond");
+  sb.innerHTML = "";
+  if (second) {
+    const d = document.createElement("div");
+    d.className = "second";
+    d.textContent = "あわせて「" + RESULTS[second].name + "」の傾向もあります。いくつかのタイプが重なっている方はとても多いです。";
+    sb.appendChild(d);
+  }
+  const msg = encodeURIComponent("頭痛タイプ" + top + "の詳しい結果を受け取る");
+  document.getElementById("linebtn").href = "https://line.me/R/oaMessage/%40" + LINE_OA_ID + "/?" + msg;
   window.scrollTo({top:0, behavior:"smooth"});
 }
 </script>
